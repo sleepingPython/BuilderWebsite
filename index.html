@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harrow & Sons Building Contractors</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1c2b3a;
+      --slate:  #4a5d6e;
+      --sand:   #d9c9a8;
+      --cream:  #f5f1eb;
+      --white:  #ffffff;
+      --text:   #2a2a2a;
+      --muted:  #6b7a85;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    header {
+      background: var(--navy);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--sand);
+      letter-spacing: 0.04em;
+    }
+    .logo span { color: var(--white); }
+    .nav-phone {
+      color: var(--sand);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-phone strong { color: var(--white); font-size: 1rem; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--navy);
+      padding: 72px 40px 80px;
+      max-width: 100%;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 22px;
+    }
+    .hero p {
+      color: #a8b8c4;
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .btn-call {
+      background: var(--sand);
+      color: var(--navy);
+      padding: 14px 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-call:hover { background: #c9b690; }
+    .hero-note {
+      color: #7a8e9b;
+      font-size: 0.82rem;
+    }
+
+    /* ─── DIVIDER ─── */
+    .rule {
+      height: 4px;
+      background: var(--sand);
+      width: 100%;
+    }
+
+    /* ─── INTRO STRIP ─── */
+    .intro {
+      background: var(--white);
+      padding: 48px 40px;
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .intro-stat {
+      text-align: center;
+    }
+    .intro-stat .num {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.6rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .intro-stat .label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .intro-divider {
+      width: 1px;
+      background: #ddd;
+      align-self: stretch;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects {
+      padding: 72px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--navy);
+      font-weight: 500;
+      margin-bottom: 48px;
+      max-width: 480px;
+      line-height: 1.25;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      overflow: hidden;
+    }
+    .card.tall { grid-row: span 2; }
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .card.tall img { height: 100%; min-height: 360px; }
+    .card-body {
+      padding: 20px 22px 22px;
+      border-top: 3px solid var(--sand);
+    }
+    .card-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    .card-loc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── CONTACT BAND ─── */
+    .contact {
+      background: var(--navy);
+      padding: 64px 40px;
+      text-align: center;
+    }
+    .contact .eyebrow { margin-bottom: 14px; }
+    .contact h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .contact p {
+      color: #a8b8c4;
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+    .phone-big {
+      display: inline-block;
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--sand);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    .phone-big:hover { color: var(--white); }
+    .contact-sub {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      text-align: left;
+    }
+    .contact-item .ci-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .contact-item .ci-val {
+      color: #c8d4dc;
+      font-size: 0.9rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111d27;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer p { font-size: 0.75rem; color: #4a5d6e; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      header { padding: 16px 20px; }
+      .hero { padding: 52px 20px 60px; }
+      .intro { padding: 36px 20px; gap: 36px; }
+      .intro-divider { display: none; }
+      .projects { padding: 52px 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.tall { grid-row: auto; }
+      .card.tall img { min-height: 260px; height: 260px; }
+      .contact { padding: 52px 20px; }
+      footer { padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="logo"><span>Harrow</span> &amp; Sons</div>
+  <a class="nav-phone" href="tel:07700900145">
+    Call us &nbsp;<strong>07700 900 145</strong>
+  </a>
+</header>
+
+<div class="rule"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Local Builder · Est. 1994</span>
+    <h1>Built properly.<br>Built to last.</h1>
+    <p>Extensions, new builds, renovations and groundwork across the North West. Family run, thirty years of straight work, no subcontracting.</p>
+    <div class="cta-group">
+      <a class="btn-call" href="tel:07700900145">Call for a free quote</a>
+      <span class="hero-note">Mon – Sat &nbsp;·&nbsp; 7am – 6pm</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STATS -->
+<section class="intro">
+  <div class="intro-stat">
+    <div class="num">30+</div>
+    <div class="label">Years trading</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">400+</div>
+    <div class="label">Projects completed</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">100%</div>
+    <div class="label">In-house team</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">CITB</div>
+    <div class="label">Registered</div>
+  </div>
+</section>
+
+<!-- PAST PROJECTS -->
+<section class="projects">
+  <p class="section-label">Our work</p>
+  <h2 class="section-title">A few recent jobs</h2>
+  <div class="grid">
+
+    <!-- Card 1 — tall, left -->
+    <div class="card tall">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80&auto=format&fit=crop"
+        alt="Detached new build home with brick facade"
+        loading="lazy"
+      />
+      <div class="card-body">
+        <div class="card-type">New Build</div>
+        <div class="card-title">Four-bed detached, full build</div>
+        <div class="card-loc">Rainford, St Helens</div>
+      </div>
+    </div>
+
+    <!-- Card 2 — top right -->
+    <div class="card">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop"
+        alt="Side extension under construction"
+        loading="lazy"
+      />
+      <div class="card-body">
+        <div class="card-type">Extension</div>
+        <div class="card-title">Double-storey side extension</div>
+        <div class="card-loc">Ormskirk</div>
+      </div>
+    </div>
+
+    <!-- Card 3 — bottom right -->
+    <div class="card">
+      <img
+        src="https://images.unsplash.com/photo-1503594384566-461fe158e797?w=800&q=80&auto=format&fit=crop"
+        alt="Brick terraced house renovation"
+        loading="lazy"
+      />
+      <div class="card-body">
+        <div class="card-type">Renovation</div>
+        <div class="card-title">Full exterior renovation &amp; repointing</div>
+        <div class="card-loc">Skelmersdale</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <span class="eyebrow">Get in touch</span>
+  <h2>Ready to get started?</h2>
+  <p>We'll come out, take a look and give you a straight price. No hard sell.</p>
+  <a class="phone-big" href="tel:07700900145">07700 900 145</a>
+  <div class="contact-sub">
+    <div class="contact-item">
+      <div class="ci-label">Email</div>
+      <div class="ci-val">info@harrowandsons.co.uk</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Area covered</div>
+      <div class="ci-val">St Helens, Wigan, Ormskirk &amp; surrounding</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Hours</div>
+      <div class="ci-val">Mon – Sat, 7am – 6pm</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Harrow &amp; Sons Building Contractors Ltd</p>
+  <p>Registered in England &amp; Wales · CITB Registered</p>
+</footer>
+
+</body>
+</html>
